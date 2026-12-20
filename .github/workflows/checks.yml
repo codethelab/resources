@@ -1,0 +1,31 @@
+# Scans every push and PR for committed secrets. Runs on GitHub Actions and Gitea Actions.
+name: checks
+on:
+  push:
+  pull_request:
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          set -eu
+          V=8.28.0
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${V}/gitleaks_${V}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks git --redact --verbose .
+  private-addresses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: no private IPs or internal hostnames
+        run: |
+          set -u
+          if grep -rInE '\b(10\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+|100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]+\.[0-9]+)\b|\.ts\.net\b|talaat\.dev|thinmint' \
+               --exclude-dir=.git --exclude-dir=.github --exclude-dir=.gitea . ; then
+            echo "Found a private address or internal hostname. Replace it with an example value (e.g. 192.0.2.10, host.example)."
+            exit 1
+          fi
+          echo ok
