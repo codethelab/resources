@@ -1,0 +1,1 @@
+iommu=pt amd_iommu=on ttm.pages_limit=25165824 ttm.page_pool_size=25165824
