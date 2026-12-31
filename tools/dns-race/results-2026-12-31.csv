@@ -1,0 +1,7 @@
+where,name,rounds,filter_blocked,backup_resolved,backup_first,filter_ms,backup_ms,lost
+home-desktop,doubleclick.net,200,200,200,1,0.8,4.9,0
+home-desktop,googleadservices.com,200,200,200,0,1.1,4.6,0
+home-adguard-host,doubleclick.net,200,200,200,1,0.9,5.0,0
+home-adguard-host,googleadservices.com,200,200,200,0,1.1,4.8,0
+other-network,doubleclick.net,200,200,200,95,10.0,10.3,0
+other-network,googleadservices.com,200,200,200,101,10.0,10.3,0
