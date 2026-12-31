@@ -4,7 +4,7 @@
 - **Source:** Ran it
 - **Status:** Hand-tested (2026-12-31)
 - **Last verified:** 2026-12-31
-- **Tested on:** AdGuard Home 0.107.77 over Tailscale 1.106.4, from a Mac on another network, a wired Linux desktop at home, and the Proxmox VE 9.3.1 host that runs AdGuard Home
+- **Tested on:** AdGuard Home 0.107.77 over Tailscale 1.106.4 (1.98.10 on the desktop), from a Mac on another network, a wired Linux desktop at home, and the Proxmox VE 9.3.1 host that runs AdGuard Home
 - **Not for you if:** your filter answers blocked names with an address other than `0.0.0.0` or `127.0.0.1`. The script would count those as not blocked.
 
 ## What it is
